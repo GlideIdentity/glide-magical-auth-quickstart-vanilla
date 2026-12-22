@@ -1,8 +1,10 @@
 const AUTO_DISMISS_MS = 12000;
 
 function maskPhone(phone) {
-  if (!phone || phone.length < 6) return phone || '';
-  return phone.slice(0, 3) + ' *** *** ' + phone.slice(-4);
+  if (!phone) return '';
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 4) return phone;
+  return '•••• ' + digits.slice(-4);
 }
 
 function riskConfig(type, riskLevel) {
